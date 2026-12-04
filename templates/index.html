@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JobMatchAI — Finding Your Perfect Job with AI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #132638;
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .brand-font {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .hero-gradient {
+      background:
+        radial-gradient(circle at 18% 48%, rgba(45, 92, 138, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 85% 32%, rgba(35, 76, 117, 0.45) 0%, transparent 45%),
+        linear-gradient(180deg, #0D1E2E 0%, #1B364F 65%, #849FB6 100%);
+    }
+    .mid-gradient {
+      background: linear-gradient(180deg, #98B1C6 0%, #5B7D9A 28%, #1C354C 62%, #1D354B 100%);
+    }
+    .light-section-gradient {
+      background: linear-gradient(180deg, #DCE7F0 0%, #C6D7E6 60%, #9FB6CA 100%);
+    }
+    .footer-gradient {
+      background: linear-gradient(180deg, #9FB6CA 0%, #C9D9E7 45%, #E3ECF3 100%);
+    }
+    .minds-gradient {
+      background:
+        radial-gradient(circle at 15% 42%, rgba(56, 108, 158, 0.55) 0%, transparent 40%),
+        radial-gradient(circle at 88% 58%, rgba(44, 90, 134, 0.45) 0%, transparent 42%),
+        linear-gradient(180deg, #0D1E2E 0%, #1A334B 55%, #233E58 100%);
+    }
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#0099FF] selection:text-white">
+
+  <!-- ================= STICKY NAVIGATION BAR ================= -->
+  <header class="sticky top-0 z-50 bg-[#0D1E2E]/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Brand Logo (Matches Video 1) -->
+      <a href="#top" onclick="showMainView()" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0099FF] to-[#0055B3] flex items-center justify-center shadow-lg shadow-[#0099FF]/25 group-hover:scale-105 transition">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20 7h-4V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2H4a2 2 0 00-2 2v9a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2zM10 5h4v2h-4V5z"/>
+          </svg>
+        </div>
+        <span class="brand-font text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+          JobMatch<span class="text-[#0099FF]">AI</span>
+        </span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav id="desktop-nav-links" class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-200">
+        <a href="#how-it-works" onclick="showMainView()" class="hover:text-[#0099FF] transition">How it works</a>
+        <a href="#why-us" onclick="showMainView()" class="hover:text-[#0099FF] transition">Why us</a>
+        <a href="#contact-us" onclick="showMainView()" class="hover:text-[#0099FF] transition">Contact us</a>
+        <a href="#analyzer-box" onclick="showMainView()" class="text-[#38BDF8] font-semibold hover:underline">AI Matcher</a>
+      </nav>
+
+      <!-- Right CTA + Mobile Menu Toggle -->
+      <div class="flex items-center gap-3">
+        <button id="minds-toggle-btn" onclick="toggleMindsView()"
+          class="bg-[#0099FF] hover:bg-[#0082DB] active:scale-95 text-white font-semibold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-full shadow-lg shadow-[#0099FF]/30 transition cursor-pointer">
+          Minds Behind
+        </button>
+
+        <button onclick="toggleMobileMenu()" aria-label="Toggle menu"
+          class="md:hidden p-2 rounded-lg text-slate-200 hover:bg-white/10 transition">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Responsive Mobile/Tablet Dropdown Nav -->
+    <div id="mobile-menu" class="hidden md:hidden bg-[#0F2336] border-t border-white/10 px-4 py-4 space-y-3 text-sm font-medium">
+      <a href="#analyzer-box" onclick="showMainView(); toggleMobileMenu()" class="block py-1.5 text-[#38BDF8] font-semibold">Analyze Resume (AI)</a>
+      <a href="#how-it-works" onclick="showMainView(); toggleMobileMenu()" class="block py-1.5 text-slate-200 hover:text-white">How it works</a>
+      <a href="#why-us" onclick="showMainView(); toggleMobileMenu()" class="block py-1.5 text-slate-200 hover:text-white">Why us</a>
+      <a href="#contact-us" onclick="showMainView(); toggleMobileMenu()" class="block py-1.5 text-slate-200 hover:text-white">Contact us</a>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: MAIN LANDING + INTERACTIVE AI ANALYZER (FROM VIDEO 1)         -->
+  <!-- ===================================================================== -->
+  <main id="main-view">
+
+    <!-- HERO SECTION -->
+    <section id="top" class="hero-gradient pt-12 sm:pt-20 pb-16 sm:pb-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-5xl mx-auto text-center">
+        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white drop-shadow-sm">
+          JobMatch<span class="text-[#0099FF]">AI</span>
+        </h1>
+
+        <p class="mt-4 inline-flex items-center gap-2 text-sm sm:text-base font-medium text-sky-100/90 bg-white/10 px-4 py-1.5 rounded-full border border-white/15">
+          <span>🎯</span> Finding Your Perfect Job with AI
+        </p>
+
+        <p class="mt-6 max-w-2xl mx-auto text-base sm:text-xl text-slate-100/95 font-medium leading-relaxed">
+          Get help from our AI to find the best match for your job opportunity with personalized experience across India.
+        </p>
+
+        <!-- 3 Feature Pills (100% Safe / Instant / Indian Jobs from Video 1) -->
+        <div class="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
+          <div class="bg-white/95 text-[#132638] rounded-xl py-4 px-5 shadow-md flex items-center justify-center gap-2.5 font-semibold text-sm sm:text-base">
+            <span class="text-emerald-600 text-lg">🛡️</span> 100% safe
+          </div>
+          <div class="bg-white/95 text-[#132638] rounded-xl py-4 px-5 shadow-md flex items-center justify-center gap-2.5 font-semibold text-sm sm:text-base">
+            <span class="text-amber-500 text-lg">⚡</span> Instant
+          </div>
+          <div class="bg-white/95 text-[#132638] rounded-xl py-4 px-5 shadow-md flex items-center justify-center gap-2.5 font-semibold text-sm sm:text-base">
+            <span class="text-[#0099FF] text-lg">🇮🇳</span> Indian Jobs
+          </div>
+        </div>
+
+        <!-- Laptop Visual Banner + Primary CTA (Matches Video 1) -->
+        <div class="mt-12 max-w-4xl mx-auto relative">
+          <div class="rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border border-white/25 bg-[#0D1E2E] relative">
+            <img
+              src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=80"
+              alt="Laptop workspace showing resume matching"
+              class="w-full h-56 sm:h-80 lg:h-96 object-cover opacity-85"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0D1E2E]/85 via-[#0D1E2E]/25 to-transparent flex flex-col items-center justify-end p-6 sm:p-10">
+              <a href="#analyzer-box"
+                class="bg-[#0099FF] hover:bg-[#0082DB] text-white font-bold text-sm sm:text-base px-7 sm:px-9 py-3.5 sm:py-4 rounded-full shadow-xl shadow-[#0099FF]/40 transition transform hover:-translate-y-0.5">
+                Upload Your Resume
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LIVE AI RESUME ANALYZER WORKSPACE ================= -->
+    <section id="analyzer-box" class="bg-[#112334] py-14 sm:py-20 px-4 sm:px-6 lg:px-8 border-y border-white/10">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-8 sm:mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#38BDF8]">AI Career Engine • Free & Instant</span>
+          <h2 class="mt-2 text-2xl sm:text-4xl font-extrabold text-white">
+            Analyze Your Resume for Indian Opportunities
+          </h2>
+          <p class="mt-2 text-sm sm:text-base text-slate-300 max-w-2xl mx-auto">
+            Upload a PDF or Word (.docx) resume to get 6–7 personalized Indian job matches with percentage scores and skill-gap recommendations for roles under 70%.
+          </p>
+        </div>
+
+        <!-- Upload & Preferences Card -->
+        <div class="bg-[#183047] border border-white/15 rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-2xl">
+          <form id="resume-form" class="space-y-6">
+            <!-- Pan-India Location & Experience Controls -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-sky-200 mb-2">
+                  Preferred Hub in India
+                </label>
+                <select id="location-select"
+                  class="w-full rounded-xl bg-[#0F2234] border border-white/20 text-white px-4 py-3 text-sm focus:outline-none focus:border-[#0099FF]">
+                  <option value="Pan-India (All Hubs)">🇮🇳 Pan-India (All Major Hubs & Remote)</option>
+                  <option value="Bengaluru">Bengaluru, Karnataka</option>
+                  <option value="Hyderabad">Hyderabad, Telangana</option>
+                  <option value="Pune">Pune, Maharashtra</option>
+                  <option value="Delhi NCR (Noida / Gurugram)">Delhi NCR (Noida / Gurugram)</option>
+                  <option value="Mumbai">Mumbai, Maharashtra</option>
+                  <option value="Chennai">Chennai, Tamil Nadu</option>
+                  <option value="Kolkata / Eastern India">Kolkata / Ranchi / Eastern India</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-sky-200 mb-2">
+                  Career Stage / Experience
+                </label>
+                <select id="experience-select"
+                  class="w-full rounded-xl bg-[#0F2234] border border-white/20 text-white px-4 py-3 text-sm focus:outline-none focus:border-[#0099FF]">
+                  <option value="Fresher / Student (0–1 Yr)">Fresher / College Student (0–1 Year)</option>
+                  <option value="Early Career (1–3 Yrs)">Early Career (1–3 Years)</option>
+                  <option value="Mid-Level Professional (3–6 Yrs)">Mid-Level Professional (3–6 Years)</option>
+                  <option value="Internship / Trainee">Internship / Trainee</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Drag & Drop / File Picker -->
+            <label for="resume-file"
+              class="flex flex-col items-center justify-center border-2 border-dashed border-sky-400/40 hover:border-[#0099FF] bg-[#0F2234]/80 rounded-2xl p-6 sm:p-10 cursor-pointer transition text-center">
+              <div class="w-12 h-12 rounded-full bg-[#0099FF]/20 text-[#38BDF8] flex items-center justify-center mb-3">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                </svg>
+              </div>
+              <p id="file-label" class="text-sm sm:text-base font-semibold text-white">
+                Click to upload your Resume (PDF, DOCX, or TXT)
+              </p>
+              <p class="mt-1 text-xs text-slate-400">
+                Your file is processed securely in memory and never stored permanently
+              </p>
+              <input id="resume-file" type="file" accept=".pdf,.docx,.txt" class="hidden" />
+            </label>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4">
+              <button type="submit" id="analyze-btn"
+                class="bg-[#0099FF] hover:bg-[#0082DB] text-white font-bold text-sm sm:text-base px-8 py-3.5 rounded-full shadow-lg shadow-[#0099FF]/30 transition flex items-center justify-center gap-2 cursor-pointer">
+                <span>✨ Analyze Resume</span>
+              </button>
+
+              <button type="button" onclick="runSampleDemo()"
+                class="bg-white/10 hover:bg-white/20 text-sky-100 font-semibold text-sm sm:text-base px-6 py-3.5 rounded-full border border-white/20 transition cursor-pointer">
+                ⚡ Try with Sample Resume
+              </button>
+            </div>
+          </form>
+
+          <!-- Loading Spinner -->
+          <div id="loading-state" class="hidden mt-8 text-center py-8">
+            <div class="inline-block w-10 h-10 border-4 border-[#0099FF] border-t-transparent rounded-full animate-spin"></div>
+            <p class="mt-3 text-sm sm:text-base font-medium text-sky-200">
+              AI is reading your resume & matching Indian job roles...
+            </p>
+          </div>
+
+          <!-- Error Banner -->
+          <div id="error-box" class="hidden mt-6 bg-rose-500/20 border border-rose-400/40 text-rose-200 text-sm rounded-xl p-4 text-center"></div>
+
+          <!-- AI Results Container -->
+          <div id="results-area" class="hidden mt-10 pt-8 border-t border-white/15 space-y-6">
+            <!-- Candidate Profile Summary -->
+            <div class="bg-[#0F2234] rounded-2xl p-5 sm:p-6 border border-white/10">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h3 class="text-base sm:text-lg font-bold text-white">Extracted Resume Profile</h3>
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                  AI Match Complete
+                </span>
+              </div>
+              <p id="candidate-summary" class="text-sm text-slate-300 leading-relaxed"></p>
+              <div id="detected-skills" class="mt-4 flex flex-wrap gap-2"></div>
+            </div>
+
+            <!-- 6-7 Indian Job Opportunity Cards -->
+            <div>
+              <h3 class="text-lg sm:text-xl font-bold text-white mb-4">
+                Top Recommended Job Opportunities in India
+              </h3>
+              <div id="jobs-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS SECTION (MATCHES VIDEO 1) -->
+    <section id="how-it-works" class="mid-gradient py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-5xl mx-auto text-center">
+        <h2 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight">
+          Your resume holds your story<br class="hidden sm:inline" /> — we find who needs to hear it
+        </h2>
+        <p class="mt-4 max-w-2xl mx-auto text-sm sm:text-base text-slate-100/90">
+          JobMatchAI reads your resume and intelligently matches you with the best job opportunity across India.
+        </p>
+
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+          <!-- Step 1 -->
+          <div class="bg-white text-[#132638] rounded-2xl p-6 sm:p-7 shadow-xl">
+            <div class="w-11 h-11 rounded-xl bg-sky-100 text-[#0099FF] flex items-center justify-center font-bold text-lg mb-5">
+              📤
+            </div>
+            <h3 class="text-lg font-bold">Upload your resume</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Drop in your resume in seconds. It's never stored anywhere — your story stays yours.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="bg-white text-[#132638] rounded-2xl p-6 sm:p-7 shadow-xl">
+            <div class="w-11 h-11 rounded-xl bg-sky-100 text-[#0099FF] flex items-center justify-center font-bold text-lg mb-5">
+              ✨
+            </div>
+            <h3 class="text-lg font-bold">AI reads & understands</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Our AI analyzes your resume skills and potential to understand exactly what you are great at.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="bg-white text-[#132638] rounded-2xl p-6 sm:p-7 shadow-xl">
+            <div class="w-11 h-11 rounded-xl bg-sky-100 text-[#0099FF] flex items-center justify-center font-bold text-lg mb-5">
+              🚀
+            </div>
+            <h3 class="text-lg font-bold">Get matched instantly</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Receive the best job opportunities across India tailored to your strengths, with skill-gap tips if a match is under 70%.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY US SECTION (MATCHES VIDEO 1) -->
+    <section id="why-us" class="light-section-gradient py-16 sm:py-24 px-4 sm:px-6 lg:px-8 text-[#132638]">
+      <div class="max-w-5xl mx-auto text-center">
+        <h2 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[#132638] leading-tight">
+          Why job seekers<br class="hidden sm:inline" /> choose JobMatchAI
+        </h2>
+
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+          <div class="bg-white/95 rounded-2xl p-6 sm:p-7 shadow-lg border border-slate-200/80">
+            <h3 class="text-lg font-bold text-[#132638]">Private by design</h3>
+            <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+              Your resume is never stored on any server. 100% safe, every single time.
+            </p>
+          </div>
+
+          <div class="bg-white/95 rounded-2xl p-6 sm:p-7 shadow-lg border border-slate-200/80">
+            <h3 class="text-lg font-bold text-[#132638]">Instant results</h3>
+            <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+              No waiting around. Get matched with your best opportunity in seconds.
+            </p>
+          </div>
+
+          <div class="bg-white/95 rounded-2xl p-6 sm:p-7 shadow-lg border border-slate-200/80">
+            <h3 class="text-lg font-bold text-[#132638]">Jobs across India</h3>
+            <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+              Opportunities across all sectors in India tailored to your unique profile.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER / CONTACT US SECTION (MATCHES VIDEO 1) -->
+    <footer id="contact-us" class="footer-gradient pt-12 pb-12 px-4 sm:px-6 lg:px-8 text-[#132638]">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-[#132638]">
+          Your next opportunity is in motion
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-slate-700 max-w-xl mx-auto">
+          Upload your resume now and let AI do the heavy lifting — free, fast, and built for India.
+        </p>
+
+        <div class="mt-7">
+          <a href="#analyzer-box"
+            class="inline-block bg-[#0099FF] hover:bg-[#0082DB] text-white font-bold text-sm sm:text-base px-8 py-3.5 rounded-full shadow-lg shadow-[#0099FF]/30 transition">
+            Upload Your Resume
+          </a>
+        </div>
+
+        <div class="mt-12 pt-8 border-t border-slate-400/30 space-y-2 text-sm text-slate-700">
+          <p class="font-semibold text-[#132638]">Need Help?</p>
+          <p>
+            ✉️ <a href="mailto:shreevanshsrivastava533@gmail.com" class="hover:text-[#0099FF] underline">shreevanshsrivastava533@gmail.com</a>
+          </p>
+          <p>
+            ✉️ <a href="mailto:abhiraj25443@gmail.com" class="hover:text-[#0099FF] underline">abhiraj25443@gmail.com</a>
+          </p>
+        </div>
+
+        <div class="mt-8 flex flex-col items-center justify-center gap-1">
+          <span class="brand-font text-xl font-extrabold text-[#132638]">
+            JobMatch<span class="text-[#0099FF]">AI</span>
+          </span>
+          <p class="text-xs text-slate-600">© 2026 JobMatchAI • Finding your perfect job with AI</p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: "THE MINDS BEHIND IT" PAGE (EXACTLY FROM VIDEO 2)             -->
+  <!-- ===================================================================== -->
+  <section id="minds-view" class="hidden minds-gradient min-h-screen py-14 sm:py-20 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto">
+      <!-- Header -->
+      <div class="text-center max-w-2xl mx-auto">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-sky-300">OUR PEOPLE</p>
+        <h1 class="mt-3 text-3xl sm:text-5xl font-extrabold text-white">
+          The Minds Behind It
+        </h1>
+        <p class="mt-4 text-sm sm:text-base text-slate-200">
+          The people who design, build, and ship what you see. Meet the developers and team members driving every detail.
+        </p>
+      </div>
+
+      <!-- Back to Home Pill (Matches Video 2) -->
+      <div class="mt-8">
+        <button onclick="showMainView()"
+          class="glass-pill hover:bg-white/25 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full inline-flex items-center gap-2 transition cursor-pointer">
+          <span>←</span> Back to home
+        </button>
+      </div>
+
+      <!-- Developers Subsection -->
+      <div class="mt-10">
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-6">Developers</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Developer 1: Shreevansh Srivastava -->
+          <div class="bg-white text-[#132638] rounded-2xl p-4 shadow-xl">
+            <div class="aspect-[4/4] rounded-xl overflow-hidden bg-slate-200 flex items-center justify-center relative">
+              <img src="/static/team/shreevansh.jpg" alt="Shreevansh Srivastava"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                class="w-full h-full object-cover" />
+              <div style="display:none;" class="w-full h-full bg-gradient-to-br from-[#0099FF] to-[#132638] text-white text-4xl font-extrabold items-center justify-center">
+                SS
+              </div>
+            </div>
+            <h3 class="mt-4 text-center font-bold text-base sm:text-lg">Shreevansh Srivastava</h3>
+            <p class="text-center text-xs text-slate-500 font-medium">Lead Developer & AI Architect</p>
+          </div>
+
+          <!-- Developer 2: Abhiraj Singh -->
+          <div class="bg-white text-[#132638] rounded-2xl p-4 shadow-xl">
+            <div class="aspect-[4/4] rounded-xl overflow-hidden bg-slate-200 flex items-center justify-center relative">
+              <img src="/static/team/abhiraj.jpg" alt="Abhiraj Singh"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                class="w-full h-full object-cover" />
+              <div style="display:none;" class="w-full h-full bg-gradient-to-br from-[#0099FF] to-[#132638] text-white text-4xl font-extrabold items-center justify-center">
+                AS
+              </div>
+            </div>
+            <h3 class="mt-4 text-center font-bold text-base sm:text-lg">Abhiraj Singh</h3>
+            <p class="text-center text-xs text-slate-500 font-medium">Co-Developer & Systems Design</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Team Members Subsection (All 5 Members from Video 2) -->
+      <div class="mt-14">
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-6">Team Members</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
+          <!-- Member 1 -->
+          <div class="bg-white text-[#132638] rounded-2xl p-3.5 shadow-xl">
+            <div class="aspect-square rounded-xl overflow-hidden bg-slate-200 flex items-center justify-center">
+              <img src="/static/team/navneet.jpg" alt="Navneet Nishant"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                class="w-full h-full object-cover" />
+              <div style="display:none;" class="w-full h-full bg-gradient-to-br from-slate-700 to-slate-900 text-white text-2xl font-bold items-center justify-center">
+                NN
+              </div>
+            </div>
+            <h3 class="mt-3 text-center font-bold text-xs sm:text-sm">Navneet Nishant</h3>
+          </div>
+
+          <!-- Member 2 -->
+          <div class="bg-white text-[#132638] rounded-2xl p-3.5 shadow-xl">
+            <div class="aspect-square rounded-xl overflow-hidden bg-slate-200 flex items-center justify-center">
+              <img src="/static/team/sumanto.jpg" alt="Sumanto Mukherjee"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                class="w-full h-full object-cover" />
+              <div style="display:none;" class="w-full h-full bg-gradient-to-br from-slate-700 to-slate-900 text-white text-2xl font-bold items-center justify-center">
+                SM
+              </div>
+            </div>
+            <h3 class="mt-3 text-center font-bold text-xs sm:text-sm">Sumanto Mukherjee</h3>
+          </div>
+
+          <!-- Member 3 -->
+          <div class="bg-white text-[#132638] rounded-2xl p-3.5 shadow-xl">
+            <div class="aspect-square rounded-xl overflow-hidden bg-slate-200 flex items-center justify-center">
+              <img src="/static/team/tanmay.jpg" alt="Tanmay Kumar"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                class="w-full h-full object-cover" />
+              <div style="display:none;" class="w-full h-full bg-gradient-to-br from-slate-700 to-slate-900 text-white text-2xl font-bold items-center justify-center">
+                TK
+              </div>
+            </div>
+            <h3 class="mt-3 text-center font-bold text-xs sm:text-sm">Tanmay Kumar</h3>
+          </div>
+
+          <!-- Member 4 -->
+          <div class="bg-white text-[#132638] rounded-2xl p-3.5 shadow-xl">
+            <div class="aspect-square rounded-xl overflow-hidden bg-slate-200 flex items-center justify-center">
+              <img src="/static/team/ujjval.jpg" alt="Ujjval Anand"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                class="w-full h-full object-cover" />
+              <div style="display:none;" class="w-full h-full bg-gradient-to-br from-slate-700 to-slate-900 text-white text-2xl font-bold items-center justify-center">
+                UA
+              </div>
+            </div>
+            <h3 class="mt-3 text-center font-bold text-xs sm:text-sm">Ujjval Anand</h3>
+          </div>
+
+          <!-- Member 5 -->
+          <div class="bg-white text-[#132638] rounded-2xl p-3.5 shadow-xl">
+            <div class="aspect-square rounded-xl overflow-hidden bg-slate-200 flex items-center justify-center">
+              <img src="/static/team/vedant.jpg" alt="Vedant Bharadwaj"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                class="w-full h-full object-cover" />
+              <div style="display:none;" class="w-full h-full bg-gradient-to-br from-slate-700 to-slate-900 text-white text-2xl font-bold items-center justify-center">
+                VB
+              </div>
+            </div>
+            <h3 class="mt-3 text-center font-bold text-xs sm:text-sm">Vedant Bharadwaj</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INTERACTIVE FRONTEND LOGIC ================= -->
+  <script>
+    const mainView = document.getElementById('main-view');
+    const mindsView = document.getElementById('minds-view');
+    const mindsToggleBtn = document.getElementById('minds-toggle-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const fileInput = document.getElementById('resume-file');
+    const fileLabel = document.getElementById('file-label');
+
+    function showMindsView() {
+      mainView.classList.add('hidden');
+      mindsView.classList.remove('hidden');
+      mindsToggleBtn.textContent = '← Back to Home';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showMainView() {
+      mindsView.classList.add('hidden');
+      mainView.classList.remove('hidden');
+      mindsToggleBtn.textContent = 'Minds Behind';
+    }
+
+    function toggleMindsView() {
+      if (mindsView.classList.contains('hidden')) {
+        showMindsView();
+      } else {
+        showMainView();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function toggleMobileMenu() {
+      mobileMenu.classList.toggle('hidden');
+    }
+
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files.length > 0) {
+        fileLabel.textContent = `📄 Selected: ${fileInput.files[0].name}`;
+      }
+    });
+
+    document.getElementById('resume-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!fileInput.files.length) {
+        showError('Please select a PDF/DOCX resume file first, or click "Try with Sample Resume".');
+        return;
+      }
+      const formData = new FormData();
+      formData.append('resume', fileInput.files[0]);
+      formData.append('location', document.getElementById('location-select').value);
+      formData.append('experience', document.getElementById('experience-select').value);
+      await submitAnalysis(formData);
+    });
+
+    async function runSampleDemo() {
+      const sampleResume = `
+        Rahul Verma | B.Tech Computer Science Student (2026)
+        Skills: Python, HTML, CSS, JavaScript, SQL, Git, Data Analysis, Pandas, Problem Solving, Communication
+        Projects:
+        - Student Attendance & Performance Tracker using Python and SQL
+        - Responsive Portfolio Website built with HTML, CSS, and JavaScript
+        Certifications: Python for Data Science, Introduction to Cloud Computing
+      `;
+      fileLabel.textContent = '📄 Using Sample Resume: Rahul_Verma_CSE.pdf';
+      const formData = new FormData();
+      formData.append('sample_text', sampleResume);
+      formData.append('location', document.getElementById('location-select').value);
+      formData.append('experience', document.getElementById('experience-select').value);
+      await submitAnalysis(formData);
+    }
+
+    function showError(msg) {
+      const errBox = document.getElementById('error-box');
+      errBox.textContent = msg;
+      errBox.classList.remove('hidden');
+    }
+
+    async function submitAnalysis(formData) {
+      const loading = document.getElementById('loading-state');
+      const resultsArea = document.getElementById('results-area');
+      const errBox = document.getElementById('error-box');
+
+      errBox.classList.add('hidden');
+      resultsArea.classList.add('hidden');
+      loading.classList.remove('hidden');
+
+      try {
+        const res = await fetch('/api/analyze', { method: 'POST', body: formData });
+        const data = await res.json();
+        loading.classList.add('hidden');
+
+        if (!res.ok || data.error) {
+          showError(data.error || 'Unable to analyze resume right now.');
+          return;
+        }
+        renderResults(data);
+      } catch (err) {
+        loading.classList.add('hidden');
+        showError('Network error while connecting to JobMatchAI server.');
+      }
+    }
+
+    function renderResults(data) {
+      document.getElementById('candidate-summary').textContent = data.candidate_summary || '';
+
+      const skillsWrap = document.getElementById('detected-skills');
+      skillsWrap.innerHTML = (data.detected_skills || [])
+        .map(s => `<span class="text-xs font-medium bg-[#0099FF]/20 text-sky-200 border border-[#0099FF]/40 px-3 py-1 rounded-full">${s}</span>`)
+        .join('');
+
+      const jobsGrid = document.getElementById('jobs-grid');
+      jobsGrid.innerHTML = (data.jobs || []).map((job, idx) => {
+        const pct = Number(job.match_percentage || 0);
+        const isBelow70 = pct < 70;
+        const badgeColor = pct >= 80
+          ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40'
+          : pct >= 70
+          ? 'bg-sky-500/20 text-sky-300 border-sky-400/40'
+          : 'bg-amber-500/20 text-amber-300 border-amber-400/40';
+        const barColor = pct >= 80 ? 'bg-emerald-400' : pct >= 70 ? 'bg-[#0099FF]' : 'bg-amber-400';
+
+        const matchedTags = (job.matched_skills || [])
+          .map(sk => `<span class="text-[11px] bg-emerald-500/15 text-emerald-200 px-2.5 py-0.5 rounded-md">✓ ${sk}</span>`)
+          .join('');
+
+        const missingTags = (job.missing_skills || [])
+          .map(sk => `<span class="text-[11px] bg-amber-500/20 text-amber-200 border border-amber-400/30 px-2.5 py-0.5 rounded-md">+ ${sk}</span>`)
+          .join('');
+
+        // Automatic < 70% Skill-Gap Dropdown Box (as requested in your spec!)
+        const skillGapDropdown = isBelow70 ? `
+          <details open class="mt-4 bg-amber-950/40 border border-amber-400/40 rounded-xl p-3.5">
+            <summary class="cursor-pointer text-xs font-bold text-amber-300 flex items-center justify-between">
+              <span>⚠️ Match below 70% — Skills needed to boost score</span>
+              <span class="text-[11px] underline">Toggle</span>
+            </summary>
+            <div class="mt-2.5 space-y-2">
+              <div class="flex flex-wrap gap-1.5">${missingTags}</div>
+              <p class="text-xs text-amber-100/90 leading-relaxed pt-1">
+                <strong>Quick Tip:</strong> ${job.upskill_tip || 'Add hands-on projects demonstrating these tools.'}
+              </p>
+            </div>
+          </details>
+        ` : `
+          <details class="mt-4 bg-white/5 border border-white/10 rounded-xl p-3">
+            <summary class="cursor-pointer text-xs font-semibold text-sky-300">
+              💡 View bonus skills to reach 95%+ match
+            </summary>
+            <div class="mt-2 space-y-2">
+              <div class="flex flex-wrap gap-1.5">${missingTags}</div>
+              <p class="text-xs text-slate-300">${job.upskill_tip || ''}</p>
+            </div>
+          </details>
+        `;
+
+        return `
+          <div class="bg-[#0F2234] border border-white/15 rounded-2xl p-5 flex flex-col justify-between shadow-lg hover:border-[#0099FF]/60 transition">
+            <div>
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h4 class="text-base sm:text-lg font-bold text-white leading-snug">${job.role_title}</h4>
+                  <p class="text-xs text-slate-400 mt-0.5">${job.company_type || 'Indian Enterprise'}</p>
+                </div>
+                <span class="shrink-0 text-xs font-extrabold px-3 py-1.5 rounded-full border ${badgeColor}">
+                  ${pct}% Match
+                </span>
+              </div>
+
+              <!-- Progress Bar -->
+              <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden mt-3">
+                <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+              </div>
+
+              <!-- Location & Salary in India -->
+              <div class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-300">
+                <span>📍 ${job.location_india}</span>
+                <span>💰 ${job.salary_range || '₹4.5 – ₹10 LPA'}</span>
+              </div>
+
+              <!-- Matched Skills -->
+              <div class="mt-3">
+                <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1.5">Matched Skills</p>
+                <div class="flex flex-wrap gap-1.5">${matchedTags}</div>
+              </div>
+            </div>
+
+            ${skillGapDropdown}
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('results-area').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
